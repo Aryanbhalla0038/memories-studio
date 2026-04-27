@@ -17,6 +17,7 @@
       --ivory: #faf7f2;
       --gold: #c9a84c;
       --gold-light: #e8cc7a;
+      --gold-dark: #8a6d2b;
       --charcoal: #2c2820;
       --glass: rgba(255, 255, 255, 0.08);
     }
@@ -392,6 +393,8 @@
 
     .p2-portrait {
       position: relative;
+      opacity: 0;
+      transform: translateY(20px);
     }
 
     .p2-portrait-frame {
@@ -1418,16 +1421,21 @@
         padding: 0.75rem 1.8rem;
       }
 
+      .s2-panel {
+        padding: 4rem 6vw;
+        align-items: center;
+      }
+
       .p2-inner {
         grid-template-columns: 1fr;
-        gap: 2rem;
-        padding-top: 2rem;
+        gap: 1.5rem;
+        padding-top: 0;
       }
 
       .p2-portrait {
         display: block;
-        /* Ensure portrait is visible on mobile */
-        max-width: 280px;
+        width: 100%;
+        max-width: 260px;
         margin: 0 auto;
       }
 
@@ -2782,7 +2790,7 @@
           <div class="p2-inner">
 
             <!-- Portrait frame — replace SVG placeholder with <img> -->
-            <div class="p2-portrait">
+            <div class="p2-portrait" id="p2-portrait">
               <div class="p2-portrait-accent"></div>
               <div class="p2-portrait-accent2"></div>
               <div class="p2-portrait-frame">
@@ -4325,10 +4333,22 @@
       function animatePanel2() {
         if (p2Done) return;
         p2Done = true;
+        
+        const portrait = document.getElementById("p2-portrait");
+        if (portrait) {
+          portrait.style.transition = "opacity .9s ease, transform .9s ease";
+          portrait.style.opacity = "1";
+          portrait.style.transform = "translateY(0)";
+        }
+
         const p2 = document.getElementById("p2-text");
-        p2.style.transition = "opacity .9s ease, transform .9s ease";
-        p2.style.opacity = "1";
-        p2.style.transform = "translateX(0)";
+        if (p2) {
+          setTimeout(() => {
+            p2.style.transition = "opacity .9s ease, transform .9s ease";
+            p2.style.opacity = "1";
+            p2.style.transform = "translateX(0)";
+          }, 200);
+        }
       }
 
       /* Panel 3: stats count up with staggered reveal */
